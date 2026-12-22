@@ -236,7 +236,7 @@ func deduplicate(b *bolt.Bucket, input []byte, mimeType string, maxDedupeSearch 
 	c := b.Cursor()
 	var seen uint64
 	for k, v := c.Last(); k != nil; k, v = c.Prev() {
-		if seen > maxDedupeSearch {
+		if seen >= maxDedupeSearch {
 			break
 		}
 		if !bytes.Equal(v, input) {
