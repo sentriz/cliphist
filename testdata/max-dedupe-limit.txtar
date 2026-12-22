@@ -1,0 +1,26 @@
+stdin first
+exec cliphist store
+stdin second
+exec cliphist store
+
+# looks at the last item only, so doesn't find "first"
+stdin first
+exec cliphist -max-dedupe-search=1 store
+exec cliphist list
+stdout -count=3 '^.'
+
+stdin first
+exec cliphist -max-dedupe-search=1 store
+exec cliphist list
+stdout -count=3 '^.'
+
+# doesn't look at any item
+stdin first
+exec cliphist -max-dedupe-search=0 store
+exec cliphist list
+stdout -count=4 '^.'
+
+-- first --
+first
+-- second --
+second
